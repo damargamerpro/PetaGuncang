@@ -38,3 +38,12 @@ Jangan menyatakan pemeriksaan berhasil bila belum dijalankan. Untuk error, serta
 - Error/blocker: keputusan jalur, SKU, logger, izin data, dan persetujuan pengemudi belum ada.
 - Tindak lanjut: belum teratasi; pemilik proyek mengisi keputusan.
 - Referensi: branch `docs/tahap-1-kebutuhan-data`.
+
+### 2026-12-30 — Penanda data demo dan perbaikan tanggal
+- Tahap rencana: tidak mengubah status tahap (perbaikan dashboard demo)
+- Tujuan: data ilustrasi tidak tampak sebagai hasil lapangan; tanggal header salah hari.
+- Perubahan: `src/app/page.tsx` — spanduk data demo, label "Live" dan klaim tren diganti label contoh, tanggal mengikuti perangkat pengguna.
+- Pemeriksaan: `npm run lint` dan `npm run build`; tampilan belum dicek di browser.
+- Error/blocker: Tidak ada.
+- Tindak lanjut: cek tampilan di desktop dan ponsel.
+- Referensi: branch `fix/label-demo-dan-tanggal`.

@@ -15,7 +15,12 @@ import {
   Truck,
   Waves,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+
+const subscribeDate = () => () => {};
+const getToday = () =>
+  new Intl.DateTimeFormat("id-ID", { dateStyle: "full" }).format(new Date());
+const getServerToday = () => "";
 
 const routes = [
   {
@@ -53,6 +58,7 @@ const packageRows = [
 export default function Home() {
   const [activeRoute, setActiveRoute] = useState(routes[0]);
   const [mapMode, setMapMode] = useState("Segmen");
+  const today = useSyncExternalStore(subscribeDate, getToday, getServerToday);
 
   return (
     <main className="min-h-screen bg-[#f4f6f8] text-[#17212f]">
@@ -98,8 +104,8 @@ export default function Home() {
             <CircleGauge size={15} className="text-[#ef4a43]" /> Status sinkronisasi
           </div>
           <div className="flex items-center justify-between text-[11px] text-[#8a94a3]">
-            <span>3 logger aktif</span>
-            <span className="flex items-center gap-1 text-[#21a67a]"><i className="h-1.5 w-1.5 rounded-full bg-[#21a67a]" /> Live</span>
+            <span>3 logger contoh</span>
+            <span className="flex items-center gap-1 text-[#ad7a1b]"><i className="h-1.5 w-1.5 rounded-full bg-[#f4b83f]" /> Demo</span>
           </div>
         </div>
         <button className="mx-3 mb-5 flex h-11 items-center rounded-lg px-3 text-sm font-semibold text-[#667183]">
@@ -111,7 +117,7 @@ export default function Home() {
         <header className="sticky top-0 z-20 flex h-[72px] items-center border-b border-[#e5e9ef] bg-white px-5 lg:px-8">
           <div>
             <h1 className="text-[19px] font-bold tracking-tight">Ringkasan Operasional</h1>
-            <p className="mt-0.5 text-xs text-[#98a1ae]">Selasa, 30 Desember 2026</p>
+            <p className="mt-0.5 text-xs text-[#98a1ae]">{today}</p>
           </div>
           <div className="ml-auto flex items-center gap-2">
             <button className="hidden h-10 w-10 items-center justify-center rounded-lg border border-[#e8ecf1] text-[#778293] sm:flex">
@@ -133,12 +139,15 @@ export default function Home() {
         </header>
 
         <div className="p-4 lg:p-7">
+          <p role="note" className="mb-4 rounded-lg border border-[#f3dca6] bg-[#fff5df] px-4 py-2.5 text-xs font-semibold text-[#7a5410]">
+            Data demo: semua angka, rute, dan rekomendasi adalah contoh, bukan hasil pengukuran lapangan.
+          </p>
           <section className="mb-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
             {[
               { label: "Jalur terukur", value: "8", detail: "5.240 km segmen", icon: Map, tone: "blue" },
-              { label: "Logger aktif", value: "5 / 5", detail: "Terkirim hari ini", icon: Activity, tone: "green" },
-              { label: "Kerusakan retur", value: "2.4%", detail: "Turun 18% vs. bulan lalu", icon: PackageCheck, tone: "red" },
-              { label: "Karton dihindari", value: "19.2 ton", detail: "Periode 12 bulan", icon: Download, tone: "amber" },
+              { label: "Logger aktif", value: "5 / 5", detail: "Angka contoh", icon: Activity, tone: "green" },
+              { label: "Kerusakan retur", value: "2.4%", detail: "Contoh, belum diukur", icon: PackageCheck, tone: "red" },
+              { label: "Karton dihindari", value: "19.2 ton", detail: "Contoh, belum diukur", icon: Download, tone: "amber" },
             ].map(({ label, value, detail, icon: Icon, tone }) => (
               <article key={label} className="min-w-0 rounded-xl border border-[#e8ecf1] bg-white p-4 shadow-[0_1px_2px_rgba(30,41,59,.02)]">
                 <div className="flex items-start justify-between">
@@ -150,7 +159,7 @@ export default function Home() {
                     <Icon size={18} />
                   </div>
                 </div>
-                <p className={`mt-2 text-[10px] font-semibold ${tone === "red" ? "text-[#20a47a]" : "text-[#8d96a4]"}`}>{detail}</p>
+                <p className={`mt-2 text-[10px] font-semibold text-[#8d96a4]`}>{detail}</p>
               </article>
             ))}
           </section>
@@ -160,7 +169,7 @@ export default function Home() {
               <div className="flex h-[58px] items-center border-b border-[#edf0f3] px-4 lg:px-5">
                 <div>
                   <h2 className="text-sm font-bold">Peta Keparahan Jalur</h2>
-                  <p className="text-[10px] text-[#9aa3af]">Pembaruan terakhir 12 menit lalu</p>
+                  <p className="text-[10px] text-[#9aa3af]">Ilustrasi, bukan peta berskala</p>
                 </div>
                 <div className="ml-auto flex rounded-lg bg-[#f3f5f7] p-1">
                   {["Segmen", "Rute"].map((mode) => (
@@ -270,7 +279,7 @@ export default function Home() {
               <article className="rounded-xl border border-[#e8ecf1] bg-white p-5">
                 <div className="mb-4 flex items-center justify-between">
                   <h2 className="text-sm font-bold">Kejadian Guncangan</h2>
-                  <span className="text-[10px] font-semibold text-[#ef4a43]">+12% minggu ini</span>
+                  <span className="text-[10px] font-semibold text-[#ef4a43]">Data contoh</span>
                 </div>
                 <div className="flex h-[112px] items-end gap-2">
                   {[35, 48, 43, 61, 52, 76, 58, 68, 83, 62, 71, 91].map((height, index) => (

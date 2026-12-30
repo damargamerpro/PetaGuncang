@@ -15,3 +15,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Konteks Lomba & Referensi
+- Proyek ini mengikuti **Garudafood IDEAVerse 2027 — Kategori 3: Middle-Mile Transportation Optimization**.
+- Ringkasan ketentuan, KPI, constraint, dan kriteria penilaian tersedia di `docs/panduan-garudafood-ideaverse-2027.md`.
+- Jangan pernah mengunggah dataset asli Garudafood ke repo publik; pisahkan data demo dari data pengukuran/aktual.

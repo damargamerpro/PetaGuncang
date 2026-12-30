@@ -65,3 +65,13 @@ Jangan menyatakan pemeriksaan berhasil bila belum dijalankan. Untuk error, serta
 - Error/blocker: Tidak ada untuk cakupan demo. Izin data asli belum dibahas.
 - Tindak lanjut: Tahap 2 berupa simulasi data logger.
 - Referensi: branch `docs/tahap-1-demo`.
+
+### 2026-12-30 — Menambahkan ringkasan panduan Garudafood IDEAVerse 2027 (Kategori 3)
+- Tahap rencana: dokumentasi referensi (tidak mengubah status tahap)
+- Tujuan: menyediakan konteks resmi lomba Kategori 3 (Middle-Mile Transportation Optimization) agar dapat dirujuk oleh tim dan AI agent di repo.
+- Perubahan: menambahkan `docs/panduan-garudafood-ideaverse-2027.md` dan memperbarui `AGENTS.md` dengan tautan referensi serta pengingat aturan kerahasiaan data.
+- Pemeriksaan: `git diff --check`; hanya berkas dokumentasi yang berubah.
+- Error/blocker: Tidak ada.
+- Tindak lanjut: teratasi; tim memastikan pengembangan fitur dan data demo selaras dengan ketentuan Kategori 3 di panduan tersebut.
+- Referensi: branch `docs/panduan-ideaverse`.
+

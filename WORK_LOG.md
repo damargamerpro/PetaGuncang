@@ -56,3 +56,12 @@ Jangan menyatakan pemeriksaan berhasil bila belum dijalankan. Untuk error, serta
 - Error/blocker: Tidak ada.
 - Tindak lanjut: cek tampilan di desktop dan ponsel; data belum dari backend.
 - Referensi: branch `feat/semua-halaman`.
+
+### 2026-12-30 — Tahap 1 untuk cakupan demo hackathon
+- Tahap rencana: 1. Sepakati kebutuhan dan batas data
+- Tujuan: pemilik proyek menetapkan bahwa proyek hanya memakai mockup dan data demonstrasi.
+- Perubahan: `docs/kebutuhan-data.md` diisi keputusan demo; status Tahap 1 di `README.md` diperbarui.
+- Pemeriksaan: `git diff --check`; hanya berkas dokumentasi yang berubah.
+- Error/blocker: Tidak ada untuk cakupan demo. Izin data asli belum dibahas.
+- Tindak lanjut: Tahap 2 berupa simulasi data logger.
+- Referensi: branch `docs/tahap-1-demo`.

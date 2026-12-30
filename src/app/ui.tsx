@@ -1,16 +1,16 @@
 "use client";
 
-import { FileText, LayoutDashboard, Map, PackageCheck, Settings, Truck, Waves } from "lucide-react";
+import { ArrowLeftRight, FileText, LayoutDashboard, Map, Settings, Truck, Waves } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const menu = [
-  { href: "/", label: "Ringkasan", Icon: LayoutDashboard },
-  { href: "/peta", label: "Peta jalur", Icon: Map },
-  { href: "/armada", label: "Armada", Icon: Truck },
-  { href: "/spesifikasi", label: "Spesifikasi", Icon: PackageCheck },
-  { href: "/laporan", label: "Laporan", Icon: FileText },
-  { href: "/pengaturan", label: "Pengaturan", Icon: Settings },
+  { href: "/", label: "Ringkasan keputusan", Icon: LayoutDashboard },
+  { href: "/peta", label: "Jaringan & OD", Icon: Map },
+  { href: "/armada", label: "Armada & jadwal", Icon: Truck },
+  { href: "/spesifikasi", label: "Alternatif & biaya", Icon: ArrowLeftRight },
+  { href: "/laporan", label: "KPI & skenario", Icon: FileText },
+  { href: "/pengaturan", label: "Model & asumsi", Icon: Settings },
 ];
 
 export function Shell({ title, children }: { title: string; children: React.ReactNode }) {
@@ -20,7 +20,10 @@ export function Shell({ title, children }: { title: string; children: React.Reac
       <aside className="border-b border-[#e5e9ef] bg-white lg:fixed lg:inset-y-0 lg:left-0 lg:w-[230px] lg:border-r">
         <div className="flex h-[72px] items-center gap-3 px-6">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#ef4a43] text-white"><Waves size={21} /></span>
-          <span className="text-[17px] font-bold">PetaGuncang</span>
+          <span>
+            <span className="block text-[17px] font-bold">PetaGuncang</span>
+            <span className="block text-[9px] font-semibold text-[#7b8795]">Middle-mile decision support</span>
+          </span>
         </div>
         <nav aria-label="Menu utama" className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col">
           {menu.map(({ href, label, Icon }) => (
@@ -41,7 +44,7 @@ export function Shell({ title, children }: { title: string; children: React.Reac
         </header>
         <div className="p-4 lg:p-7">
           <p role="note" className="mb-4 rounded-lg border border-[#f3dca6] bg-[#fff5df] px-4 py-2.5 text-xs font-semibold text-[#7a5410]">
-            Data demo: semua angka, rute, dan rekomendasi adalah contoh, bukan hasil pengukuran lapangan.
+            PROTOTIPE KATEGORI 3 — Semua rute, biaya, kapasitas, dan KPI adalah data ilustratif. Bukan data Garudafood atau rekomendasi operasional.
           </p>
           {children}
         </div>

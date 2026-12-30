@@ -75,3 +75,20 @@ Jangan menyatakan pemeriksaan berhasil bila belum dijalankan. Untuk error, serta
 - Tindak lanjut: teratasi; tim memastikan pengembangan fitur dan data demo selaras dengan ketentuan Kategori 3 di panduan tersebut.
 - Referensi: branch `docs/panduan-ideaverse`.
 
+### 2026-12-30 — Menyelaraskan proyek ke Kategori 3 middle-mile
+- Tahap rencana: Menyusun prototipe dan panduan proyek untuk Category 3: Middle-Mile Transportation Optimization.
+- Tujuan: memastikan manusia dan coding agent memahami sasaran kompetisi, ruang lingkup, batas kelayakan, dan status data sebelum mengerjakan fitur.
+- Perubahan: mengganti dashboard demo guncangan/kemasan menjadi alur keputusan middle-mile; menambahkan OD, alternatif rute/moda, komponen biaya tergeneralisasi, armada/ritase, skenario KPI, aturan infeasible; menulis ulang project brief, kebutuhan data, AGENTS.md, dan panduan kontribusi.
+- Pemeriksaan: `npm run lint`, `npm run build`, dan `git diff --check` berhasil.
+- Error/blocker: dataset aktual dan bukti layanan/tarif kompetisi belum tersedia; seluruh nilai prototype tetap placeholder ilustratif.
+- Tindak lanjut: tinjau perubahan sebelum commit; jangan menafsirkan hasil demo sebagai optimasi atau data operasi.
+- Referensi: perubahan lokal, belum dikomit.
+
+### 2026-12-30 — Publikasi penyelarasan Kategori 3
+- Tahap rencana: Mendokumentasikan publikasi perubahan prototipe dan panduan.
+- Tujuan: memastikan perubahan tersedia di GitHub sebelum tenggat.
+- Perubahan: commit penyelarasan prototype dan panduan ke branch `main`.
+- Pemeriksaan: push ke `origin/main` berhasil.
+- Error/blocker: Tidak ada.
+- Tindak lanjut: gunakan model dan data kompetisi yang tervalidasi saat tersedia; data demo bukan hasil optimasi.
+- Referensi: commit `6e7c38d`.

@@ -74,3 +74,12 @@ Jangan menyatakan pemeriksaan berhasil bila belum dijalankan. Untuk error, serta
 - Error/blocker: dataset aktual dan bukti layanan/tarif kompetisi belum tersedia; seluruh nilai prototype tetap placeholder ilustratif.
 - Tindak lanjut: tinjau perubahan sebelum commit; jangan menafsirkan hasil demo sebagai optimasi atau data operasi.
 - Referensi: perubahan lokal, belum dikomit.
+
+### 2026-12-30 — Publikasi penyelarasan Kategori 3
+- Tahap rencana: Mendokumentasikan publikasi perubahan prototipe dan panduan.
+- Tujuan: memastikan perubahan tersedia di GitHub sebelum tenggat.
+- Perubahan: commit penyelarasan prototype dan panduan ke branch `main`.
+- Pemeriksaan: push ke `origin/main` berhasil.
+- Error/blocker: Tidak ada.
+- Tindak lanjut: gunakan model dan data kompetisi yang tervalidasi saat tersedia; data demo bukan hasil optimasi.
+- Referensi: commit `6e7c38d`.

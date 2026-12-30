@@ -20,7 +20,8 @@ Terima kasih sudah tertarik membantu PetaGuncang.
    npm run build
    ```
 
-5. Buka pull request ke `main`. Jelaskan masalah yang diselesaikan, perubahan UI/perilaku, dan hasil pemeriksaan. Sertakan screenshot bila mengubah tampilan.
+5. Catat setiap sesi pengerjaan di [`WORK_LOG.md`](WORK_LOG.md), termasuk perubahan, pemeriksaan yang dijalankan, hasilnya, serta error atau blocker dan tindak lanjutnya. Perbarui status tahap pada README bila pekerjaan mengubah progres rencana.
+6. Buka pull request ke `main`. Jelaskan masalah yang diselesaikan, perubahan UI/perilaku, dan hasil pemeriksaan. Sertakan screenshot bila mengubah tampilan.
 
 ## Panduan perubahan
 

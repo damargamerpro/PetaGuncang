@@ -73,6 +73,9 @@ npm run build
 
 ## Working agreement
 
+
+
+
 - Read this project brief and `AGENTS.md` before changing the product or its data.
 - For any proposed result, state what is actual, assumed, or illustrative and identify its source.
 - Do not silently substitute missing inputs with favorable defaults. Flag missing evidence, reject invalid alternatives, or report infeasible.

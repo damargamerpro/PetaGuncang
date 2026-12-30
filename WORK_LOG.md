@@ -29,3 +29,21 @@ Jangan menyatakan pemeriksaan berhasil bila belum dijalankan. Untuk error, serta
 - Error/blocker: Tidak ada.
 - Tindak lanjut: perbarui status tahap dan tambahkan entri baru setiap kali ada sesi pengerjaan.
 - Referensi: tidak ada.
+
+### 2026-12-30 — Draf kebutuhan dan batas data
+- Tahap rencana: 1. Sepakati kebutuhan dan batas data
+- Tujuan: mencatat keputusan yang dibutuhkan serta inventaris data sebelum akuisisi.
+- Perubahan: menambahkan `docs/kebutuhan-data.md` dan memperbarui status Tahap 1 di `README.md`.
+- Pemeriksaan: `git diff --check`; hanya berkas dokumentasi yang berubah.
+- Error/blocker: keputusan jalur, SKU, logger, izin data, dan persetujuan pengemudi belum ada.
+- Tindak lanjut: belum teratasi; pemilik proyek mengisi keputusan.
+- Referensi: branch `docs/tahap-1-kebutuhan-data`.
+
+### 2026-12-30 — Penanda data demo dan perbaikan tanggal
+- Tahap rencana: tidak mengubah status tahap (perbaikan dashboard demo)
+- Tujuan: data ilustrasi tidak tampak sebagai hasil lapangan; tanggal header salah hari.
+- Perubahan: `src/app/page.tsx` — spanduk data demo, label "Live" dan klaim tren diganti label contoh, tanggal mengikuti perangkat pengguna.
+- Pemeriksaan: `npm run lint` dan `npm run build`; tampilan belum dicek di browser.
+- Error/blocker: Tidak ada.
+- Tindak lanjut: cek tampilan di desktop dan ponsel.
+- Referensi: branch `fix/label-demo-dan-tanggal`.

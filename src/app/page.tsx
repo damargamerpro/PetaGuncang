@@ -2,58 +2,19 @@
 
 import {
   Activity,
-  Bell,
   ChevronDown,
-  CircleGauge,
   Download,
-  FileText,
-  LayoutDashboard,
   Map,
   PackageCheck,
-  Search,
-  Settings,
-  Truck,
-  Waves,
 } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
+import { packageRows, routes } from "./data";
+import { Shell } from "./ui";
 
 const subscribeDate = () => () => {};
 const getToday = () =>
   new Intl.DateTimeFormat("id-ID", { dateStyle: "full" }).format(new Date());
 const getServerToday = () => "";
-
-const routes = [
-  {
-    name: "Jakarta - Cikampek",
-    code: "Rute 01",
-    distance: "86 km",
-    severity: "Kasar",
-    grms: "0.58",
-    segments: "38",
-  },
-  {
-    name: "Cikampek - Bandung",
-    code: "Rute 02",
-    distance: "112 km",
-    severity: "Sedang",
-    grms: "0.41",
-    segments: "54",
-  },
-  {
-    name: "Bandung - Cirebon",
-    code: "Rute 03",
-    distance: "174 km",
-    severity: "Mulus",
-    grms: "0.29",
-    segments: "82",
-  },
-];
-
-const packageRows = [
-  { sku: "Pilus 200", className: "Kelas 5", load: "BCF-7", stack: "24", status: "Optimal" },
-  { sku: "Biskuit Marie", className: "Kelas 4", load: "BCF-5", stack: "28", status: "Perlu uji" },
-  { sku: "Wafer Stick", className: "Kelas 3", load: "BCF-5", stack: "32", status: "Optimal" },
-];
 
 export default function Home() {
   const [activeRoute, setActiveRoute] = useState(routes[0]);
@@ -61,87 +22,8 @@ export default function Home() {
   const today = useSyncExternalStore(subscribeDate, getToday, getServerToday);
 
   return (
-    <main className="min-h-screen bg-[#f4f6f8] text-[#17212f]">
-      <aside className="fixed left-0 top-0 z-30 hidden h-screen w-[230px] border-r border-[#e5e9ef] bg-white lg:flex lg:flex-col">
-        <div className="flex h-[72px] items-center px-6">
-          <div className="mr-3 grid h-9 w-9 place-items-center rounded-xl bg-[#ef4a43] text-white">
-            <Waves size={21} strokeWidth={2.4} />
-          </div>
-          <div>
-            <div className="text-[17px] font-bold tracking-tight">PetaGuncang</div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#97a0ad]">
-              Logistics insight
-            </div>
-          </div>
-        </div>
-
-        <nav className="mt-5 flex-1 px-3">
-          <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#adb4bf]">Menu utama</p>
-          {[
-            { Icon: LayoutDashboard, label: "Ringkasan", active: true },
-            { Icon: Map, label: "Peta jalur", active: false },
-            { Icon: Truck, label: "Armada", active: false },
-            { Icon: PackageCheck, label: "Spesifikasi", active: false },
-            { Icon: FileText, label: "Laporan", active: false },
-          ].map(({ Icon, label, active }) => (
-            <button
-              key={String(label)}
-              className={`mb-1 flex h-11 w-full items-center rounded-lg px-3 text-sm font-semibold ${
-                active ? "bg-[#fff0ef] text-[#e74640]" : "text-[#667183] hover:bg-[#f7f8fa]"
-              }`}
-            >
-              <Icon size={18} strokeWidth={active ? 2.4 : 1.8} className="mr-3" />
-              {String(label)}
-              {label === "Peta jalur" && (
-                <span className="ml-auto rounded-full bg-[#e74640] px-1.5 py-0.5 text-[9px] text-white">8</span>
-              )}
-            </button>
-          ))}
-        </nav>
-
-        <div className="m-3 rounded-xl border border-[#edf0f3] bg-[#fafbfc] p-3">
-          <div className="mb-2 flex items-center gap-2 text-xs font-bold text-[#384354]">
-            <CircleGauge size={15} className="text-[#ef4a43]" /> Status sinkronisasi
-          </div>
-          <div className="flex items-center justify-between text-[11px] text-[#8a94a3]">
-            <span>3 logger contoh</span>
-            <span className="flex items-center gap-1 text-[#ad7a1b]"><i className="h-1.5 w-1.5 rounded-full bg-[#f4b83f]" /> Demo</span>
-          </div>
-        </div>
-        <button className="mx-3 mb-5 flex h-11 items-center rounded-lg px-3 text-sm font-semibold text-[#667183]">
-          <Settings size={18} className="mr-3" /> Pengaturan
-        </button>
-      </aside>
-
-      <div className="lg:pl-[230px]">
-        <header className="sticky top-0 z-20 flex h-[72px] items-center border-b border-[#e5e9ef] bg-white px-5 lg:px-8">
-          <div>
-            <h1 className="text-[19px] font-bold tracking-tight">Ringkasan Operasional</h1>
-            <p className="mt-0.5 text-xs text-[#98a1ae]">{today}</p>
-          </div>
-          <div className="ml-auto flex items-center gap-2">
-            <button className="hidden h-10 w-10 items-center justify-center rounded-lg border border-[#e8ecf1] text-[#778293] sm:flex">
-              <Search size={18} />
-            </button>
-            <button className="relative hidden h-10 w-10 items-center justify-center rounded-lg border border-[#e8ecf1] text-[#778293] sm:flex">
-              <Bell size={18} />
-              <span className="absolute right-[9px] top-[8px] h-1.5 w-1.5 rounded-full border border-white bg-[#ef4a43]" />
-            </button>
-            <div className="ml-1 flex items-center gap-2 border-l border-[#edf0f3] pl-3">
-              <div className="grid h-9 w-9 place-items-center rounded-full bg-[#25334a] text-xs font-bold text-white">RA</div>
-              <div className="hidden sm:block">
-                <div className="text-xs font-bold">Rafi Akbar</div>
-                <div className="text-[10px] text-[#98a1ae]">Tim Operasional</div>
-              </div>
-              <ChevronDown size={14} className="text-[#9da5b2]" />
-            </div>
-          </div>
-        </header>
-
-        <div className="p-4 lg:p-7">
-          <p role="note" className="mb-4 rounded-lg border border-[#f3dca6] bg-[#fff5df] px-4 py-2.5 text-xs font-semibold text-[#7a5410]">
-            Data demo: semua angka, rute, dan rekomendasi adalah contoh, bukan hasil pengukuran lapangan.
-          </p>
+    <Shell title="Ringkasan Operasional">
+      <p className="mb-4 text-xs text-[#667183]">{today}</p>
           <section className="mb-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
             {[
               { label: "Jalur terukur", value: "8", detail: "5.240 km segmen", icon: Map, tone: "blue" },
@@ -370,8 +252,6 @@ export default function Home() {
               </div>
             </article>
           </section>
-        </div>
-      </div>
-    </main>
+    </Shell>
   );
 }

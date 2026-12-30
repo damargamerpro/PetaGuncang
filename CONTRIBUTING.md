@@ -27,6 +27,8 @@ Terima kasih sudah tertarik membantu PetaGuncang.
 
 - Jaga perubahan tetap fokus dan gunakan TypeScript dengan tipe yang jelas.
 - Ikuti pola komponen, gaya, dan penamaan yang sudah ada.
-- Untuk saat ini, perlakukan seluruh angka dan jalur di dashboard sebagai data demo; jangan menyajikannya sebagai pengukuran nyata.
-- Jangan menambahkan kredensial, data pribadi, data distribusi internal, atau koordinat perjalanan pengemudi. Gunakan `.env.local` untuk konfigurasi lokal dan jangan commit file tersebut.
-- Untuk perubahan yang memengaruhi rekomendasi kemasan atau keselamatan produk, sertakan asumsi serta cara validasinya.
+- Baca `README.md` dan `AGENTS.md` sebelum mengubah cakupan; aplikasi ini adalah prototipe Kategori 3 middle-mile, bukan analisis guncangan atau rekomendasi kemasan.
+- Perlakukan seluruh angka, rute, kapasitas, tarif, skenario, dan KPI saat ini sebagai data demo. Jangan menyajikannya sebagai data Garudafood, pengukuran nyata, tarif terverifikasi, atau klaim dampak.
+- Jangan menambahkan kredensial, data pribadi, data distribusi internal, dataset kompetisi, atau koordinat perjalanan pengemudi ke repository. Gunakan `.env.local` untuk konfigurasi lokal dan jangan commit file tersebut.
+- Jangan menganggap layanan, hub, kapasitas, jadwal, dan tarif moda tersedia tanpa bukti. Tulis asumsi dan cara validasinya; model harus menyatakan infeasible bila tidak ada rencana yang memenuhi kendala.
+- Buat alasan keputusan dapat dipahami pengguna non-programmer dan simpan jejak input, asumsi, dan output agar hasil dapat direproduksi.

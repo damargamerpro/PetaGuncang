@@ -1,32 +1,61 @@
-# PetaGuncang
+# PetaGuncang — Middle-Mile Decision Support
 
-PetaGuncang adalah prototipe dashboard untuk pemetaan tingkat guncangan jalur distribusi dan rekomendasi kemasan berdasarkan kondisi rute. Proyek ini dibuat sebagai fondasi kolaborasi untuk konsep PetaGuncang.
+## Project brief — read before contributing
 
-## Status proyek
+PetaGuncang is a digital prototype for **Category 3: Middle-Mile Transportation Optimization** in Garudafood IDEAVerse 2027. Despite the project name, the current competition scope is not vibration monitoring, road roughness measurement, or packaging design. It is the planning of product shipments from factory to distributor across Java and Sumatra.
 
-Dashboard saat ini menampilkan peta jalur ilustratif, ringkasan operasional, profil rute, serta rekomendasi kemasan contoh. Angka dan rute yang tampil adalah **data demo**, bukan data perusahaan atau hasil pengukuran lapangan. Integrasi logger, feed BMKG, penyimpanan data, dan pengolahan sinyal belum tersedia.
+**Goal:** help a human planner compare feasible routes, transport modes, available consolidation hubs, load allocations, fleet, frequencies, and schedules, then choose a plan that minimizes **generalized logistics cost** while preserving demand fulfillment and reliable service.
 
-## Rencana pengembangan
+The generalized cost must account for **transport + transfer + storage + value of goods in transit + expected risk**. A lower freight rate alone is not necessarily a lower total logistics cost.
 
-Rencana ini menerjemahkan konsep PetaGuncang menjadi urutan kerja yang dapat dikerjakan dan diverifikasi. Kerjakan tahap secara berurutan; tahap yang bergantung pada data, izin, atau validasi tidak boleh dianggap selesai hanya karena tampilan demo sudah tersedia.
+### Category 3 scope and decision rules
 
-| Tahap | Pekerjaan | Kriteria selesai | Status |
-|---|---|---|---|
-| 1. Sepakati kebutuhan dan batas data | Konfirmasi jalur/SKU prioritas, data retur dan spesifikasi karton yang boleh digunakan, format data, akses pengukuran, serta persetujuan dan pemberitahuan bagi pengemudi. Tetapkan data demo terpisah dari data pengukuran. | Sumber, pemilik, format, tujuan penggunaan, dan batas penyimpanan data tercatat; data pribadi dan identitas pengemudi tidak masuk dataset analisis. | Selesai untuk demo ([catatan](docs/kebutuhan-data.md)) |
-| 2. Siapkan akuisisi logger | Rancang pencatatan akselerometer, GPS, waktu, posisi logger, dan konteks perjalanan; siapkan opsi ponsel Android dan/atau ESP32, kalibrasi, penyimpanan luring, serta alur unggah. | Satu perjalanan uji dapat direkam dan diekspor dengan satuan, frekuensi sampel, metadata, serta pemeriksaan kelengkapan yang jelas. | Belum dimulai |
-| 3. Bangun pipeline sinyal dan data | Validasi data masuk; segmentasikan rute per 1 km; hitung Grms, PSD, dan kejadian guncangan; tandai kualitas data dan versi pipeline. | Dataset uji yang sama menghasilkan keluaran yang dapat diulang; data rusak/tidak lengkap ditandai, bukan diam-diam dianggap valid. | Belum dimulai |
-| 4. Buat profil dan peta keparahan | Klasifikasikan segmen menjadi mulus/sedang/kasar, gabungkan segmen menjadi profil jalur, dan hitung faktor posisi muatan bila tersedia lebih dari satu logger. | Peta dan kartu jalur menampilkan hasil terukur beserta satuan, cakupan, waktu pembaruan, dan penanda bahwa hasil masih uji/demo bila belum divalidasi. | Belum dimulai |
-| 5. Implementasikan rekomendasi kemasan dan zona muat | Buat aturan transparan per tingkat keparahan × kelas kerapuhan SKU dengan spesifikasi karton, sekat, batas tumpukan, dan zona muat. Tampilkan asumsi serta alasan rekomendasi. | Pengguna dapat menelusuri input dan aturan yang menghasilkan rekomendasi; rekomendasi belum mengubah spesifikasi produksi tanpa persetujuan dan validasi. | Belum dimulai |
-| 6. Validasi dan ukur dampak | Bandingkan logger dengan referensi bila tersedia, ulangi pengukuran rute, korelasikan profil dengan retur, dan lakukan uji kemasan yang sesuai. Hitung dampak material/biaya hanya dari data yang disetujui. | Hasil validasi, keterbatasan, dan baseline tercatat; klaim pengurangan kerusakan atau material disajikan sebagai target sampai didukung hasil. | Belum dimulai |
-| 7. Pilot dan perluasan | Jalankan pilot terbatas pada jalur dan SKU yang disetujui; pantau retur dan keamanan produk sebelum memperluas cakupan. | Ada keputusan lanjut/berhenti berbasis hasil pilot, penanggung jawab, prosedur operasional, dan rencana pemeliharaan data/logger. | Belum dimulai |
+- Analyze historical shipments and build an Origin–Destination (OD) matrix.
+- Represent the network geospatially: roads, terminals, hubs, and crossings, with distance, travel time, and access constraints. Map/network information must materially inform the solution.
+- Compare direct delivery, available consolidation facilities, road and ferry segments, and only those rail/sea/multimodal services whose availability, capacity, schedule, and tariff can be evidenced.
+- Optimize route, mode, hub, load allocation, fleet, frequency, and departure schedule; test scenarios and sensitivity.
+- Treat the Java–Sumatra crossing as a separate travel segment with its own time and cost.
+- Preserve all demand and operational constraints. If no valid plan exists, return **infeasible**—never fabricate a feasible-looking recommendation.
+- Report at least three scenarios against the existing operation using the same period and demand basis. Core KPIs: generalized logistics cost, demand fulfillment, on-time delivery, end-to-end lead time, transportation cost per unit, capacity utilization, trips/fleet/frequency, distance, and empty running.
+- Deliver a repeatable, transparent decision-support prototype that a user without programming experience can operate.
 
-**Target proposal (belum merupakan hasil):** pilot 5–10 jalur dan 2–3 SKU rapuh; biaya logger ESP32 ≤ Rp300 ribu; CV Grms per segmen ≤15%; target penurunan kerusakan di jalur kasar 20–30% dan bobot karton di jalur mulus 5–10%. Target hanya boleh dilaporkan sebagai capaian setelah metode, baseline, dan hasil pengukurannya tersedia. Jadwal proposal—pembuatan logger hingga 20 Jan 2027, peta/rekomendasi hingga 5 Mar, validasi hingga 10 Mar, dan pengumpulan final hingga 15 Mar—bersifat rencana awal dan perlu diperbarui setelah briefing teknis.
+Demand forecasting, GPS/telematics, machine learning, and a web application are **not competition requirements**. Avoid adding them unless a demonstrated need arises and the scope is approved.
 
-**Aturan kerja:** jangan menyamakan data ilustratif dengan hasil lapangan, jangan menggunakan atau mengunggah data distribusi internal tanpa izin, dan jangan membuat rekomendasi yang mengurangi perlindungan kemasan sebelum validasi. Untuk setiap sesi kerja, perubahan, pemeriksaan, dan error/blocker, ikuti format di [`WORK_LOG.md`](WORK_LOG.md). Perbarui status tahap dan log pada perubahan yang sama.
+### Data and integrity
 
-## Menjalankan secara lokal
+All figures currently in the application are **invented demonstration placeholders**; they are not Garudafood data, measured results, validated tariffs, or improvement claims. Do not treat demo values as operational advice. Clearly distinguish actual data, assumptions, and demo values; document the basis for assumptions and make outputs reproducible.
 
-Persyaratan: Node.js 20.9 atau lebih baru dan npm.
+Competition datasets, briefing materials, and clinic materials are confidential: use them only for the competition. Never commit or publish those materials or actual company figures in this public repository. Keep any approved real input outside version control and follow the competition's confidentiality terms. Do not add a route or mode to the feasible set without evidence for its service, capacity, schedule, and tariff.
+
+## Prototype status
+
+The dashboard currently demonstrates the Category 3 workflow with fictional OD lanes, cost components, fleet, and scenario values. It is an explanatory UI, not yet an optimization solver or a production decision system. No actual Garudafood shipment dataset or validated network/service data is included. Do not claim cost savings, service improvements, or operational readiness from these placeholder figures.
+
+The navigation is organized around the planning workflow:
+
+| Page | Purpose |
+|---|---|
+| Ringkasan keputusan | Explain project goal, show the demo network and generalized-cost breakdown |
+| Jaringan & OD | Browse illustrative OD lanes and network segments |
+| Armada & jadwal | Review capacity, allocation, trips, and schedule data needed |
+| Alternatif & biaya | Compare alternatives and show feasibility evidence gaps |
+| KPI & skenario | Compare three illustrative scenarios and export demo KPI data |
+| Model & asumsi | Explain objective, constraints, data integrity, and infeasibility behavior |
+
+## Development roadmap
+
+1. **Confirm competition data and rules:** record approved data sources, definitions, period, demand basis, service constraints, and confidentiality handling.
+2. **Build and validate the network/OD model:** clean shipment history, create OD matrix, represent roads, hubs, terminals, and crossings, and verify distance/time/access inputs.
+3. **Establish the existing-operation baseline:** compute the required KPIs on an explicitly documented period and demand basis.
+4. **Model feasible alternatives and generalized cost:** document each component, service evidence, capacity, schedule, assumptions, and infeasibility behavior.
+5. **Optimize and test scenarios:** determine route, mode, hubs, allocation, fleet, frequency, and schedule; validate all constraints and run sensitivity analysis.
+6. **Deliver decision support and pilot plan:** make the model repeatable for non-programmers, compare at least three scenarios, document business impact, limitations, risks, and a measurable pilot.
+
+Each milestone is complete only when its input sources, assumptions, output, and validation are documented. A polished map or demo UI alone does not count as a validated optimization result.
+
+## Run locally
+
+Requirements: Node.js 20.9 or newer and npm.
 
 ```bash
 git clone https://github.com/damargamerpro/PetaGuncang.git
@@ -35,20 +64,17 @@ npm ci
 npm run dev
 ```
 
-Buka <http://localhost:3000>. Perintah tambahan:
+Open <http://localhost:3000>. Checks:
 
 ```bash
 npm run lint
 npm run build
 ```
 
-## Berkontribusi
+## Working agreement
 
-Kontribusi melalui issue dan pull request sangat diterima. Silakan baca [CONTRIBUTING.md](CONTRIBUTING.md) untuk alur kerja, cara menjalankan pemeriksaan, dan panduan keamanan data.
-
-## Teknologi
-
-- Next.js App Router
-- React dan TypeScript
-- Tailwind CSS
-- Lucide React
+- Read this project brief and `AGENTS.md` before changing the product or its data.
+- For any proposed result, state what is actual, assumed, or illustrative and identify its source.
+- Do not silently substitute missing inputs with favorable defaults. Flag missing evidence, reject invalid alternatives, or report infeasible.
+- Keep calculation outputs traceable to inputs and assumptions; preserve a reproducible path to rerun them.
+- Follow `CONTRIBUTING.md` and append work, checks, errors, and blockers to `WORK_LOG.md`.

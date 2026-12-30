@@ -65,3 +65,12 @@ Jangan menyatakan pemeriksaan berhasil bila belum dijalankan. Untuk error, serta
 - Error/blocker: Tidak ada untuk cakupan demo. Izin data asli belum dibahas.
 - Tindak lanjut: Tahap 2 berupa simulasi data logger.
 - Referensi: branch `docs/tahap-1-demo`.
+
+### 2026-12-30 — Menyelaraskan proyek ke Kategori 3 middle-mile
+- Tahap rencana: Menyusun prototipe dan panduan proyek untuk Category 3: Middle-Mile Transportation Optimization.
+- Tujuan: memastikan manusia dan coding agent memahami sasaran kompetisi, ruang lingkup, batas kelayakan, dan status data sebelum mengerjakan fitur.
+- Perubahan: mengganti dashboard demo guncangan/kemasan menjadi alur keputusan middle-mile; menambahkan OD, alternatif rute/moda, komponen biaya tergeneralisasi, armada/ritase, skenario KPI, aturan infeasible; menulis ulang project brief, kebutuhan data, AGENTS.md, dan panduan kontribusi.
+- Pemeriksaan: `npm run lint`, `npm run build`, dan `git diff --check` berhasil.
+- Error/blocker: dataset aktual dan bukti layanan/tarif kompetisi belum tersedia; seluruh nilai prototype tetap placeholder ilustratif.
+- Tindak lanjut: tinjau perubahan sebelum commit; jangan menafsirkan hasil demo sebagai optimasi atau data operasi.
+- Referensi: perubahan lokal, belum dikomit.

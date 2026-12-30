@@ -47,3 +47,12 @@ Jangan menyatakan pemeriksaan berhasil bila belum dijalankan. Untuk error, serta
 - Error/blocker: Tidak ada.
 - Tindak lanjut: cek tampilan di desktop dan ponsel.
 - Referensi: branch `fix/label-demo-dan-tanggal`.
+
+### 2026-12-30 — Halaman front end untuk semua menu
+- Tahap rencana: tidak mengubah status tahap (antarmuka demo)
+- Tujuan: menu samping membuka halaman nyata.
+- Perubahan: halaman `/peta`, `/armada`, `/spesifikasi`, `/laporan`, `/pengaturan`; kerangka bersama `src/app/ui.tsx`; data contoh di `src/app/data.ts`; header lama (cari, notifikasi, profil contoh) dan status sinkronisasi dihapus.
+- Pemeriksaan: `npm run lint` dan `npm run build`; tampilan belum dicek di browser.
+- Error/blocker: Tidak ada.
+- Tindak lanjut: cek tampilan di desktop dan ponsel; data belum dari backend.
+- Referensi: branch `feat/semua-halaman`.
